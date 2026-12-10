@@ -3,58 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tasbih Digital</title>
-    <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tasbih Digital</title>
+    <title>Ruang Tenang Zikir</title>
     <link rel="stylesheet" href="style.css">
 </head>
-</head>
-<body>
+<body class="tema-pembuka">
 
-    <!-- Bagian Bacaan Zikir -->
-    <div class="bacaan">
-        <h1>أَسْتَغْفِرُ اللَّهَ</h1>
-        <p class="latin">Astaghfirullah</p>
-        <p class="arti">Aku memohon ampun kepada Allah</p>
-    </div>
+    <!-- LAYAR 1: PEMBUKA -->
+    <section id="layar-pembuka" class="layar aktif">
+        <p class="sapaan">Selamat Datang di Ruang Zikir</p>
+        <h1 class="judul-utama">Jejak Zikir</h1>
+        <p class="subjudul">Tarik napas pelan, biarkan angka berjalan lembut mengikuti lantunan hatimu.</p>
+        <button type="button" id="tombol-mulai-masuk" class="tombol-utama">Pilih Zikir</button>
+    </section>
 
-    <!-- Bagian Manik-Manik Tasbih -->
-    <div class="tasbih">
-        <span>●</span>
-        <span>●</span>
-        <span class="aktif">●</span>
-        <span>●</span>
-        <span>●</span>
-    </div>
+    <!-- LAYAR 2: PILIHAN ZIKIR -->
+    <section id="layar-menu" class="layar">
+        <div class="kepala-menu">
+            <h2>Pilih Zikir</h2>
+            <p>Setiap zikir memiliki nuansa warnanya sendiri</p>
+        </div>
 
-    <!-- Bagian Angka Penghitung -->
-    <div class="penghitung">
-        <h2 id="angka">0</h2>
-        <p>/ 100</p>
-    </div>
+        <div class="daftar-kartu-zikir" id="daftar-kartu-zikir"></div>
 
-    <!-- Tombol Reset -->
-    <button id="tombol-reset">Ulangi</button>
+        <button type="button" id="tombol-ke-pembuka" class="tombol-sekunder">Kembali ke Pembuka</button>
+    </section>
+
+    <!-- LAYAR 3: RUANG HITUNG ZIKIR -->
+    <section id="layar-zikir" class="layar">
+        <div class="bar-atas">
+            <button type="button" id="tombol-ganti-zikir" class="tombol-kecil">← Ganti Zikir</button>
+            <div class="kanan-bar">
+                <button type="button" id="tombol-suara" class="tombol-kecil">Suara: On</button>
+                <span id="label-zikir-aktif" class="label-zikir">Istighfar</span>
+            </div>
+        </div>
+
+        <div class="bacaan">
+            <h1 id="teks-arab">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</h1>
+            <p class="latin" id="teks-latin">Astaghfirullahal'adzim</p>
+            <p class="arti" id="teks-arti">Aku memohon ampun kepada Allah Yang Maha Agung</p>
+        </div>
+
+        <div class="tasbih">
+            <span>●</span>
+            <span>●</span>
+            <span class="aktif">●</span>
+            <span>●</span>
+            <span>●</span>
+        </div>
+
+        <div id="tetesan-air" aria-hidden="true"></div>
+
+        <div class="penghitung">
+            <h2 id="angka">0</h2>
+            <p>/ 100</p>
+        </div>
+
+        <div class="aksi">
+            <button type="button" id="tombol-jeda">Jeda</button>
+            <button type="button" id="tombol-reset">Ulangi</button>
+        </div>
+    </section>
+
     <script src="script.js"></script>
 </body>
 </html>
-
-<!-- Bagian Manik-Manik Tasbih -->
-    <div class="tasbih">
-        <span>●</span>
-        <span>●</span>
-        <span class="aktif">●</span>
-        <span>●</span>
-        <span>●</span>
-    </div>
-
-    <!-- Tetesan Air yang Jatuh Tiap Hitungan Berganti -->
-    <div id="tetesan-air" aria-hidden="true"></div>
-
-    <!-- Bagian Angka Penghitung -->
-    <div class="penghitung">
-        <h2 id="angka">0</h2>
-        <p>/ 100</p>
-    </div>

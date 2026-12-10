@@ -1,108 +1,240 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 28px;
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
     color: #f8fafc;
-    background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%);
     text-align: center;
     padding: 20px;
+    overflow-x: hidden;
+    transition: background 0.6s ease;
+    background:
+        radial-gradient(circle at 20% 18%, rgba(56, 189, 248, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.20), transparent 48%),
+        linear-gradient(160deg, #070b14 0%, #111827 52%, #1a1033 100%);
 }
+
+/* Gradasi tema berbeda untuk tiap zikir */
+body.tema-istighfar {
+    background:
+        radial-gradient(circle at 22% 20%, rgba(99, 102, 241, 0.28), transparent 48%),
+        radial-gradient(circle at 80% 78%, rgba(168, 85, 247, 0.22), transparent 50%),
+        linear-gradient(160deg, #070b14 0%, #1e1b4b 55%, #311042 100%);
+}
+
+body.tema-subhanallah {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.26), transparent 48%),
+        radial-gradient(circle at 82% 75%, rgba(34, 211, 238, 0.22), transparent 50%),
+        linear-gradient(160deg, #041819 0%, #083344 55%, #0f2942 100%);
+}
+
+body.tema-alhamdulillah {
+    background:
+        radial-gradient(circle at 22% 20%, rgba(251, 191, 36, 0.24), transparent 48%),
+        radial-gradient(circle at 80% 78%, rgba(245, 158, 11, 0.18), transparent 50%),
+        linear-gradient(160deg, #1c1308 0%, #3b2314 55%, #1f162e 100%);
+}
+
+body.tema-allahu-akbar {
+    background:
+        radial-gradient(circle at 22% 20%, rgba(244, 63, 94, 0.24), transparent 48%),
+        radial-gradient(circle at 80% 78%, rgba(192, 132, 252, 0.20), transparent 50%),
+        linear-gradient(160deg, #1a0914 0%, #3b0d26 55%, #18102b 100%);
+}
+
+body.tema-tahlil {
+    background:
+        radial-gradient(circle at 22% 20%, rgba(56, 189, 248, 0.25), transparent 48%),
+        radial-gradient(circle at 80% 78%, rgba(45, 212, 191, 0.20), transparent 50%),
+        linear-gradient(160deg, #081024 0%, #112240 55%, #0c2d38 100%);
+}
+
+.layar {
+    display: none;
+    width: 100%;
+    max-width: 460px;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    animation: munculHalus 0.35s ease;
+}
+
+.layar.aktif {
+    display: flex;
+}
+
+@keyframes munculHalus {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pembuka */
+.sapaan {
+    margin: 0;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    color: #bae6fd;
+}
+
+.judul-utama {
+    margin: 0;
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+
+.subjudul {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    max-width: 360px;
+}
+
+.tombol-utama {
+    padding: 13px 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(186, 230, 253, 0.6);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.tombol-utama:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.22);
+}
+
+/* Halaman Pilih Zikir */
+.kepala-menu h2 {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+}
+
+.kepala-menu p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+.daftar-kartu-zikir {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kartu-zikir {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.kartu-zikir:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.kartu-zikir .nama-zikir {
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: block;
+}
+
+.kartu-zikir .cuplikan-arti {
+    font-size: 0.82rem;
+    color: rgba(248, 250, 252, 0.78);
+    display: block;
+    margin-top: 2px;
+}
+
+.kartu-zikir .arab-kecil {
+    font-size: 1.25rem;
+    white-space: nowrap;
+}
+
+/* Ruang Zikir */
+.bar-atas {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label-zikir {
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #f1f5f9;
+}
+
 .bacaan h1 {
-    margin: 0 0 10px 0;
-    font-size: 2.5rem;
-    font-weight: normal;
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.5;
 }
 
 .bacaan .latin {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: bold;
+    margin: 6px 0 2px;
+    font-size: 1.05rem;
+    font-weight: 600;
     color: #e2e8f0;
 }
 
 .bacaan .arti {
-    margin: 6px 0 0 0;
-    font-size: 0.95rem;
-    color: #94a3b8;
+    margin: 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
 }
 
-/* Deretan manik-manik tasbih */
 .tasbih {
     display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.tasbih span {
-    font-size: 1.4rem;
-    color: #64748b;
-    transition: transform 0.2s ease, color 0.2s ease;
+    gap: 12px;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.35);
 }
 
 .tasbih span.aktif {
-    font-size: 2rem;
-    color: #7dd3fc;
-    text-shadow: 0 0 14px rgba(125, 211, 252, 0.9);
-    transform: scale(1.15);
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+    transform: scale(1.25);
 }
 
-/* Lingkaran penghitung di tengah */
-.penghitung {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 3px solid #38bdf8;
-    background: rgba(15, 23, 42, 0.8);
-    box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    user-select: none;
-}
-
-.penghitung h2 {
-    margin: 0;
-    font-size: 2rem;
-    line-height: 1;
-}
-
-.penghitung p {
-    margin: 4px 0 0 0;
-    font-size: 0.9rem;
-    color: #94a3b8;
-}
-
-/* Tombol reset */
-#tombol-reset {
-    padding: 8px 18px;
-    border: 1px solid #475569;
-    border-radius: 999px;
-    background: rgba(30, 41, 59, 0.8);
-    color: #e2e8f0;
-    cursor: pointer;
-}
-
-#tombol-reset:hover {
-    background: #334155;
-}
-
-/* Wadah tetesan air di atas lingkaran penghitung */
+/* Tetesan air */
 #tetesan-air {
     position: relative;
     width: 120px;
-    height: 16px;
-    margin-bottom: -18px;
+    height: 14px;
+    margin-bottom: -16px;
     pointer-events: none;
 }
 
-/* Bentuk tetesan air bening */
 .tetes-air {
     position: absolute;
     left: 50%;
@@ -111,14 +243,39 @@ body {
     height: 18px;
     transform: translateX(-50%);
     border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.9), rgba(125, 211, 252, 0.55) 55%, rgba(56, 189, 248, 0.25) 100%);
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95), rgba(186, 230, 253, 0.6) 55%, rgba(125, 211, 252, 0.25) 100%);
     box-shadow:
-        inset -2px -2px 4px rgba(14, 165, 233, 0.35),
-        0 0 12px rgba(125, 211, 252, 0.55);
+        inset -2px -2px 4px rgba(255, 255, 255, 0.35),
+        0 0 12px rgba(186, 230, 253, 0.65);
     animation: airJatuh 0.75s cubic-bezier(0.35, 0, 0.75, 0.5) forwards;
 }
 
-/* Efek riak lembut pada lingkaran saat tetesan tiba */
+.penghitung {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.14);
+}
+
+.penghitung h2 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.penghitung p {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
 .penghitung.kena-air {
     animation: riakAir 0.45s ease-out;
 }
@@ -145,15 +302,61 @@ body {
 
 @keyframes riakAir {
     0% {
-        box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+        box-shadow: 0 0 24px rgba(255, 255, 255, 0.16);
         transform: scale(1);
     }
     45% {
-        box-shadow: 0 0 34px rgba(125, 211, 252, 0.75);
+        box-shadow: 0 0 36px rgba(255, 255, 255, 0.65);
         transform: scale(1.04);
     }
     100% {
-        box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+        box-shadow: 0 0 24px rgba(255, 255, 255, 0.16);
         transform: scale(1);
     }
+}
+
+.aksi {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+button {
+    font-family: inherit;
+}
+
+.tombol-kecil,
+.tombol-sekunder,
+#tombol-jeda,
+#tombol-reset {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(15, 23, 42, 0.55);
+    color: #f8fafc;
+    font-size: 0.92rem;
+    cursor: pointer;
+}
+
+.tombol-kecil {
+    padding: 7px 14px;
+    font-size: 0.85rem;
+}
+
+#tombol-jeda.dijeda {
+    border-color: rgba(250, 204, 21, 0.8);
+    color: #fef08a;
+}
+
+.kanan-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#tombol-suara.mati {
+    opacity: 0.65;
+    border-style: dashed;
 }
