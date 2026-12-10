@@ -1,0 +1,48 @@
+body{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: blanchedalmond;
+    margin: 30px;
+}
+
+h1 {
+    color: blueviolet;
+}
+
+h2 {
+    color: brown;
+}
+
+p {
+    font-size: 18px;
+    color: darkred;
+}
+
+.highlight{
+    background-color: white ;
+    padding: 30px
+}
+
+img {
+    border-radius: 50%;
+}
+
+.btn-primary {
+    background-color: aqua;
+    color: blue;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+    background-color: blueviolet;
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
