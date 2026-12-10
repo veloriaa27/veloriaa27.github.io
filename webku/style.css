@@ -92,3 +92,68 @@ body {
 #tombol-reset:hover {
     background: #334155;
 }
+
+/* Wadah tetesan air di atas lingkaran penghitung */
+#tetesan-air {
+    position: relative;
+    width: 120px;
+    height: 16px;
+    margin-bottom: -18px;
+    pointer-events: none;
+}
+
+/* Bentuk tetesan air bening */
+.tetes-air {
+    position: absolute;
+    left: 50%;
+    top: -52px;
+    width: 14px;
+    height: 18px;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.9), rgba(125, 211, 252, 0.55) 55%, rgba(56, 189, 248, 0.25) 100%);
+    box-shadow:
+        inset -2px -2px 4px rgba(14, 165, 233, 0.35),
+        0 0 12px rgba(125, 211, 252, 0.55);
+    animation: airJatuh 0.75s cubic-bezier(0.35, 0, 0.75, 0.5) forwards;
+}
+
+/* Efek riak lembut pada lingkaran saat tetesan tiba */
+.penghitung.kena-air {
+    animation: riakAir 0.45s ease-out;
+}
+
+@keyframes airJatuh {
+    0% {
+        top: -56px;
+        opacity: 0;
+        transform: translateX(-50%) scale(0.75, 1.1);
+    }
+    25% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 0.95;
+        transform: translateX(-50%) scale(1.05, 0.9);
+    }
+    100% {
+        top: 18px;
+        opacity: 0;
+        transform: translateX(-50%) scale(1.4, 0.5);
+    }
+}
+
+@keyframes riakAir {
+    0% {
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+        transform: scale(1);
+    }
+    45% {
+        box-shadow: 0 0 34px rgba(125, 211, 252, 0.75);
+        transform: scale(1.04);
+    }
+    100% {
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+        transform: scale(1);
+    }
+}
